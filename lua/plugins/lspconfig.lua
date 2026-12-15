@@ -75,10 +75,12 @@ local servers = {
   },
   ruff = {},
   ty = {},
+  jdtls = {},
 }
 
 require('mason-tool-installer').setup({
-  ensure_installed = vim.tbl_keys(servers),
+  -- Servers plus tools that aren't language servers (linters)
+  ensure_installed = vim.list_extend(vim.tbl_keys(servers), { 'checkstyle' }),
 })
 
 for name, server in pairs(servers) do

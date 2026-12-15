@@ -3,7 +3,12 @@
 local lint = require('lint')
 lint.linters_by_ft = {
   markdown = { 'markdownlint-cli2' },
+  java = { 'checkstyle' },
 }
+
+-- Checkstyle uses its bundled Google style (/google_checks.xml) by default, which expects
+-- 2-space indents. To use a different ruleset, set:
+-- require('lint.linters.checkstyle').config_file = '/sun_checks.xml' -- or a path to your own XML
 
 -- To allow other plugins to add linters to require('lint').linters_by_ft,
 -- instead set linters_by_ft like this:
