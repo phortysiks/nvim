@@ -78,9 +78,19 @@ local servers = {
   jdtls = {},
 }
 
+-- Servers (minus jdtls, which is pinned below) plus tools that aren't language servers (linters)
+local ensure_installed = vim.tbl_filter(function(name)
+  return name ~= 'jdtls'
+end, vim.tbl_keys(servers))
+
+vim.list_extend(ensure_installed, {
+  'checkstyle',
+  -- Pinned: the mason registry's jdtls 1.64.0 download is gone (404). Remove the pin once it is fixed.
+  { 'jdtls', version = '1.63.0' },
+})
+
 require('mason-tool-installer').setup({
-  -- Servers plus tools that aren't language servers (linters)
-  ensure_installed = vim.list_extend(vim.tbl_keys(servers), { 'checkstyle' }),
+  ensure_installed = ensure_installed,
 })
 
 for name, server in pairs(servers) do
