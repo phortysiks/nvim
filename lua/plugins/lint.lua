@@ -51,8 +51,16 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
     -- Only run the linter in buffers that you can modify in order to
     -- avoid superfluous noise, notably within the handy LSP pop-ups that
     -- describe the hovered symbol using Markdown.
-    if vim.bo.modifiable then
-      lint.try_lint()
+    if not vim.bo.modifiable then
+      return
     end
+
+    -- Checkstyle lints the file on disk and prints a plain-text error (not JSON) when it
+    -- doesn't exist yet, which makes nvim-lint's SARIF parser fail on new, unsaved buffers.
+    if vim.bo.filetype == 'java' and not vim.uv.fs_stat(vim.api.nvim_buf_get_name(0)) then
+      return
+    end
+
+    lint.try_lint()
   end,
 })
